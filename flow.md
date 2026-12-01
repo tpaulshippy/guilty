@@ -19,15 +19,25 @@ Ask before Question 1.
 
 ## Question 1
 
-**Is this because I've done something wrong or because I'm limited or both?**
+**Wrong / limited / both?**
+(Is this because I've done something wrong or because I'm limited or both?)
 
-- Sin path
-- Limitations path
+- Wrong → sin path
+- Limited → limitations path
 - Both → sin path, then limitations path
 
 ## Sin path
 
-**Did Jesus' death pay for all your guilt?**
+**Did Jesus' death pay for this sin?**
 
-- No, there is some still unpaid → loop back to verses on sufficiency of the cross
-- Yes → end
+- Yes (verses TBD) → **Is there any sin left that hasn't been paid for?**
+  - Yes → loop back to "Did Jesus' death pay for this sin?"
+  - No → go to limitations path ("Do you have to be a perfect person?")
+- No → verses TBD
+
+## Limitations path
+
+**Do you have to be a perfect person?**
+
+- Yes → Actually Jesus is the only perfect One
+- No → You're right!
