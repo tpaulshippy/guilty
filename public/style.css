@@ -1,0 +1,556 @@
+/* ============================================================
+   whenifeelguilty.com — Psalm 103:10-12
+   Quiet, mobile-first, single reading. Tweak me up top.
+   ============================================================ */
+
+/* ---------- Design tokens (tweak here) ---------- */
+:root {
+  /* Light scheme: warm paper morning */
+  --bg: #faf6ee;
+  --bg-deep: #f2ebdb;
+  --ink: #23201a;
+  --ink-soft: #57503f;
+  --muted: #6e6656;
+  --line: rgba(35, 32, 26, 0.16);
+  --accent: #6b4e0e;          /* bronze, for small text + emphasis */
+  --accent-glow: rgba(160, 120, 40, 0.16);
+  --orb-a: rgba(214, 178, 106, 0.28);
+  --orb-b: rgba(150, 170, 190, 0.22);
+  --grain-opacity: 0.5;
+  --progress: #6b4e0e;
+
+  /* Type */
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype",
+    Palatino, Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    Arial, sans-serif;
+
+  --phrase-size: clamp(2rem, 9.2vw, 4.5rem);
+  --phrase-lh: 1.16;
+  --phrase-measure: 20ch;
+  --space-section: 12vh;
+
+  /* Motion */
+  --rise: 26px;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.21, 1);
+  --reveal-time: 1s;
+  --word-step: 60ms;
+  --orb-time: 2.2s;
+}
+
+/* Dark scheme: deep night, genuinely designed — not inverted */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0d11;
+    --bg-deep: #10131a;
+    --ink: #ede8da;
+    --ink-soft: #c3bcab;
+    --muted: #a09a88;
+    --line: rgba(237, 232, 218, 0.18);
+    --accent: #e2c37a;        /* soft gold, for small text + emphasis */
+    --accent-glow: rgba(226, 195, 122, 0.1);
+    --orb-a: rgba(120, 110, 200, 0.2);
+    --orb-b: rgba(226, 195, 122, 0.12);
+    --grain-opacity: 0.35;
+    --progress: #e2c37a;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Skip link: visible only on focus */
+.skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 50;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-radius: 6px;
+  transform: translateY(-300%);
+  transition: transform 0.2s ease;
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* ---------- Progress (quiet, 2px) ---------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 40;
+  background: transparent;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--progress);
+  opacity: 0.75;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+/* ---------- Atmosphere ---------- */
+.atmos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(60px);
+  transition:
+    transform var(--orb-time) var(--ease-out),
+    opacity var(--orb-time) ease,
+    background-color 1.2s ease;
+}
+
+.orb-a {
+  background: radial-gradient(circle, var(--orb-a) 0%, transparent 65%);
+  top: -25vmax;
+  right: -20vmax;
+  opacity: 0.9;
+}
+
+.orb-b {
+  background: radial-gradient(circle, var(--orb-b) 0%, transparent 65%);
+  bottom: -30vmax;
+  left: -22vmax;
+  opacity: 0.8;
+}
+
+/* Per-stage drift: the light slowly moves as the reading descends.
+   Subtle on purpose — position shifts, never color shocks. */
+body[data-stage="1"] .orb-a { transform: translate(-6vmax, 8vmax); }
+body[data-stage="2"] .orb-a { transform: translate(-10vmax, 16vmax); }
+body[data-stage="3"] .orb-a { transform: translate(-4vmax, 26vmax); opacity: 1; }
+body[data-stage="4"] .orb-b { transform: translate(8vmax, -10vmax); opacity: 1; }
+body[data-stage="5"] .orb-a { transform: translate(2vmax, 34vmax); }
+body[data-stage="5"] .orb-b { transform: translate(12vmax, -16vmax); }
+body[data-stage="6"] .orb-a { transform: translate(6vmax, 40vmax); opacity: 1; }
+body[data-stage="6"] .orb-b { transform: translate(14vmax, -20vmax); opacity: 1; }
+body[data-stage="7"] .orb-a { transform: translate(0, 44vmax); opacity: 0.7; }
+body[data-stage="7"] .orb-b { transform: translate(6vmax, -24vmax); opacity: 0.7; }
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* Content sits above the atmosphere */
+.hero,
+main,
+.site-foot {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Eyebrow labels ---------- */
+.eyebrow {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 1.5rem 4rem;
+  gap: 1.6rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.9rem, 14.5vw, 6.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent);
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: clamp(1.15rem, 4.6vw, 1.4rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* Scroll cue */
+.cue {
+  margin: 3rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cue-word {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cue-line {
+  display: block;
+  width: 1px;
+  height: 56px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: cue-drop 2.4s var(--ease-out) infinite;
+  transform-origin: 50% 0;
+}
+
+@keyframes cue-drop {
+  0%   { transform: scaleY(0); opacity: 0; }
+  35%  { transform: scaleY(1); opacity: 1; transform-origin: 50% 0; }
+  55%  { transform: scaleY(1); opacity: 1; transform-origin: 50% 100%; }
+  100% { transform: scaleY(0); opacity: 0; transform-origin: 50% 100%; }
+}
+
+/* ---------- Verse sections ---------- */
+.verse {
+  min-height: 96svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-section) 1.5rem;
+  gap: 1.4rem;
+}
+
+/* Small reference: hairline — number — hairline */
+.ref {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ref::before,
+.ref::after {
+  content: "";
+  display: block;
+  width: 2.2rem;
+  height: 1px;
+  background: var(--line);
+}
+
+.ref-sep {
+  opacity: 0.55;
+}
+
+.phrase {
+  margin: 0;
+  max-width: var(--phrase-measure);
+  font-weight: 400;
+  font-size: var(--phrase-size);
+  line-height: var(--phrase-lh);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+/* The two "so …" landings carry a touch more weight */
+.phrase.lift {
+  font-size: clamp(2.15rem, 9.8vw, 4.9rem);
+}
+
+.phrase em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* Quiet landing note after verse 12 */
+.amen {
+  margin: 0.6rem 0 0;
+  font-style: italic;
+  font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+  color: var(--muted);
+}
+
+/* ---------- Closing: the whole passage ---------- */
+.closing {
+  min-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-section) 1.5rem;
+  gap: 2rem;
+}
+
+.full {
+  margin: 0;
+  max-width: 38rem;
+}
+
+.full p {
+  margin: 0;
+  font-size: clamp(1.3rem, 5.4vw, 1.75rem);
+  line-height: 1.6;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.full footer {
+  margin-top: 1.6rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.full cite {
+  font-style: normal;
+}
+
+.again {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.again a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+  transition: text-decoration-color 0.3s ease;
+}
+
+.again a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ---------- Footer ---------- */
+.site-foot {
+  text-align: center;
+  padding: 3.5rem 1.5rem 4rem;
+  border-top: 1px solid var(--line);
+}
+
+.foot-domain {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.foot-note {
+  margin: 0.7rem 0 0;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.foot-small {
+  margin: 1.2rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* ============================================================
+   Reveal choreography — gated behind `html.js` so that
+   no-JS (and crawlers) always see the full text.
+   ============================================================ */
+
+/* Block-level gentle rise */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(var(--rise));
+}
+
+html.js .reveal.in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--reveal-time) ease,
+    transform var(--reveal-time) var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+/* Word-by-word unfurl for the six phrases (split by script.js) */
+html.js [data-split] .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.38em);
+  filter: blur(6px);
+  /* Keep descenders/italics from clipping during the rise */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+html.js [data-split].in .w {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s var(--ease-out),
+    filter 0.7s ease;
+  transition-delay: calc(var(--i, 0) * var(--word-step));
+}
+
+/* Faint parallax: phrases drift a breath slower than scroll.
+   Applied via JS custom property; defaults to no offset. */
+html.js .phrase {
+  translate: 0 var(--drift, 0px);
+}
+
+/* ============================================================
+   Larger screens: same quiet column, more air
+   ============================================================ */
+@media (min-width: 48em) {
+  :root {
+    --phrase-size: clamp(2.6rem, 5.6vw, 4.75rem);
+    --space-section: 14vh;
+  }
+
+  .hero {
+    gap: 2rem;
+  }
+
+  .verse {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .phrase.lift {
+    font-size: clamp(2.9rem, 6vw, 5.25rem);
+  }
+
+  .closing {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* ============================================================
+   Reduced motion: effectively still. Content simply appears.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js .reveal,
+  html.js [data-split] .w {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .cue-line::after {
+    animation: none;
+    opacity: 0.6;
+    transform: scaleY(1);
+  }
+
+  .orb {
+    transition: none;
+  }
+
+  body,
+  .again a {
+    transition: none;
+  }
+}
