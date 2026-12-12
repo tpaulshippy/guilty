@@ -95,6 +95,8 @@
       ticking = true;
       window.requestAnimationFrame(updateProgress);
     }
+    // The scroll cue belongs to the hero only — fade it once reading begins.
+    document.body.classList.toggle("scrolled", window.scrollY > 60);
     updateStage();
     updateDrift();
   }
@@ -131,6 +133,7 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
+  document.body.classList.toggle("scrolled", window.scrollY > 60);
   updateProgress();
   updateStage();
   updateDrift();
