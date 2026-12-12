@@ -28,13 +28,13 @@
   --phrase-size: clamp(2rem, 9.2vw, 4.5rem);
   --phrase-lh: 1.16;
   --phrase-measure: 20ch;
-  --space-section: 12vh;
+  --space-section: 10vh;
 
   /* Motion */
-  --rise: 26px;
+  --rise: 22px;
   --ease-out: cubic-bezier(0.22, 0.61, 0.21, 1);
-  --reveal-time: 1s;
-  --word-step: 60ms;
+  --reveal-time: 0.7s;
+  --word-step: 25ms;
   --orb-time: 2.2s;
 }
 
@@ -122,7 +122,7 @@ body {
   inset: 0 0 auto 0;
   height: 2px;
   z-index: 40;
-  background: transparent;
+  background: var(--line);
 }
 
 .progress span {
@@ -169,18 +169,33 @@ body {
   opacity: 0.8;
 }
 
-/* Per-stage drift: the light slowly moves as the reading descends.
-   Subtle on purpose — position shifts, never color shocks. */
+/* Per-stage drift: the light follows the psalm's own imagery.
+   Verse 11 is height, so the glow gathers above the text;
+   verse 12 is distance, so it spreads wide to the horizons.
+   Subtle position shifts only — never color shocks. */
 body[data-stage="1"] .orb-a { transform: translate(-6vmax, 8vmax); }
 body[data-stage="2"] .orb-a { transform: translate(-10vmax, 16vmax); }
-body[data-stage="3"] .orb-a { transform: translate(-4vmax, 26vmax); opacity: 1; }
-body[data-stage="4"] .orb-b { transform: translate(8vmax, -10vmax); opacity: 1; }
-body[data-stage="5"] .orb-a { transform: translate(2vmax, 34vmax); }
-body[data-stage="5"] .orb-b { transform: translate(12vmax, -16vmax); }
-body[data-stage="6"] .orb-a { transform: translate(6vmax, 40vmax); opacity: 1; }
-body[data-stage="6"] .orb-b { transform: translate(14vmax, -20vmax); opacity: 1; }
-body[data-stage="7"] .orb-a { transform: translate(0, 44vmax); opacity: 0.7; }
-body[data-stage="7"] .orb-b { transform: translate(6vmax, -24vmax); opacity: 0.7; }
+body[data-stage="3"] .orb-a { transform: translate(-4vmax, -14vmax); opacity: 1; }
+body[data-stage="4"] .orb-a { transform: translate(0, -20vmax); opacity: 1; }
+body[data-stage="4"] .orb-b { transform: translate(6vmax, -18vmax); opacity: 0.95; }
+body[data-stage="5"] .orb-a { transform: translate(16vmax, 18vmax); }
+body[data-stage="5"] .orb-b { transform: translate(-16vmax, -14vmax); }
+body[data-stage="6"] .orb-a { transform: translate(20vmax, 26vmax); opacity: 1; }
+body[data-stage="6"] .orb-b { transform: translate(-18vmax, -18vmax); opacity: 1; }
+body[data-stage="7"] .orb-a { transform: translate(8vmax, 34vmax); opacity: 0.7; }
+body[data-stage="7"] .orb-b { transform: translate(-8vmax, -20vmax); opacity: 0.7; }
+
+/* Verse 12's markers span wider than the rest —
+   a faint horizon line for "as far as the east is from the west". */
+section[data-stage="5"] .ref::before,
+section[data-stage="5"] .ref::after {
+  width: 3.5rem;
+}
+
+section[data-stage="6"] .ref::before,
+section[data-stage="6"] .ref::after {
+  width: 4.75rem;
+}
 
 .grain {
   position: absolute;
@@ -210,14 +225,14 @@ main,
 
 /* ---------- Hero ---------- */
 .hero {
-  min-height: 100svh;
+  min-height: 86svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 6rem 1.5rem 4rem;
-  gap: 1.6rem;
+  padding: 4.5rem 1.5rem 2.5rem;
+  gap: 1.5rem;
 }
 
 .hero-title {
@@ -247,7 +262,7 @@ main,
 
 /* Scroll cue */
 .cue {
-  margin: 3rem 0 0;
+  margin: 2.2rem 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -289,7 +304,7 @@ main,
 
 /* ---------- Verse sections ---------- */
 .verse {
-  min-height: 96svh;
+  min-height: 88svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -297,6 +312,14 @@ main,
   text-align: center;
   padding: var(--space-section) 1.5rem;
   gap: 1.4rem;
+}
+
+/* The seam after the hero: this one section begins high instead of
+   centered, so the "10" marker and the first line of the phrase peek
+   at the fold and invite the scroll. All others stay centered. */
+main > section:first-of-type {
+  justify-content: flex-start;
+  padding-top: 9vh;
 }
 
 /* Small reference: hairline — number — hairline */
@@ -320,10 +343,7 @@ main,
   width: 2.2rem;
   height: 1px;
   background: var(--line);
-}
-
-.ref-sep {
-  opacity: 0.55;
+  transition: width 0.8s ease;
 }
 
 .phrase {
@@ -361,7 +381,7 @@ main,
 
 .full {
   margin: 0;
-  max-width: 38rem;
+  max-width: 30rem;
 }
 
 .full p {
@@ -369,7 +389,11 @@ main,
   font-size: clamp(1.3rem, 5.4vw, 1.75rem);
   line-height: 1.6;
   font-weight: 400;
-  text-wrap: pretty;
+  text-wrap: balance;
+}
+
+.full p + p {
+  margin-top: 1.1em;
 }
 
 .full footer {
@@ -457,12 +481,13 @@ html.js .reveal.in {
   transition-delay: var(--d, 0ms);
 }
 
-/* Word-by-word unfurl for the six phrases (split by script.js) */
+/* Word-by-word unfurl for the six phrases (split by script.js).
+   Opacity + rise only — no blur, so fast scrollers never land
+   on ghosted text. Last word is fully legible ~600ms after entry. */
 html.js [data-split] .w {
   display: inline-block;
   opacity: 0;
-  transform: translateY(0.38em);
-  filter: blur(6px);
+  transform: translateY(0.32em);
   /* Keep descenders/italics from clipping during the rise */
   padding-bottom: 0.12em;
   margin-bottom: -0.12em;
@@ -471,11 +496,9 @@ html.js [data-split] .w {
 html.js [data-split].in .w {
   opacity: 1;
   transform: none;
-  filter: blur(0);
   transition:
-    opacity 0.7s ease,
-    transform 0.8s var(--ease-out),
-    filter 0.7s ease;
+    opacity 0.35s ease,
+    transform 0.55s var(--ease-out);
   transition-delay: calc(var(--i, 0) * var(--word-step));
 }
 
@@ -491,7 +514,7 @@ html.js .phrase {
 @media (min-width: 48em) {
   :root {
     --phrase-size: clamp(2.6rem, 5.6vw, 4.75rem);
-    --space-section: 14vh;
+    --space-section: 12vh;
   }
 
   .hero {
@@ -526,7 +549,6 @@ html.js .phrase {
     opacity: 1 !important;
     transform: none !important;
     translate: none !important;
-    filter: none !important;
     transition: none !important;
     animation: none !important;
   }

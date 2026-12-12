@@ -62,7 +62,10 @@
           }
         });
       },
-      { threshold: 0.28, rootMargin: "0px 0px -8% 0px" }
+      // Trigger early (bottom margin extends the viewport) at a low
+      // threshold, so the next phrase begins emerging while the
+      // current one is still on screen — continuous flow, no voids.
+      { threshold: 0.15, rootMargin: "0px 0px 12% 0px" }
     );
     revealTargets.forEach(function (el) {
       revealer.observe(el);
