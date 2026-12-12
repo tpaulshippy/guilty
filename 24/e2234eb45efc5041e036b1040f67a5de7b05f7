@@ -1,0 +1,20 @@
+.github/workflows/deploy.yml
+  h_6bbd00fe0a456a 1-29
+public/index.html
+  h_6bbd00fe0a456a 1-127
+public/script.js
+  h_6bbd00fe0a456a 1-134
+public/style.css
+  h_6bbd00fe0a456a 1-556
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "24e2234eb45efc5041e036b1040f67a5de7b05f7",
+  "prompts": {},
+  "humans": {
+    "h_6bbd00fe0a456a": {
+      "author": "Paul Shippy <pshippy@gmail.com>"
+    }
+  }
+}
