@@ -23,30 +23,13 @@
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body data-stage="0">
-  <a class="skip" href="#reading">Skip to the reading</a>
-
-  <!-- Quiet reading progress. Decorative; hidden from assistive tech. -->
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
-  <!-- Atmosphere: soft light + grain. Purely decorative. -->
-  <div class="atmos" aria-hidden="true">
-    <span class="orb orb-a"></span>
-    <span class="orb orb-b"></span>
-    <span class="grain"></span>
-  </div>
-
   <header class="hero" id="top">
-    <p class="eyebrow">when I feel guilty</p>
     <h1 class="hero-title reveal">
-      When you feel<br />
-      <em>guilty&hellip;</em>
+      Do you feel<br />
+      <em>guilty?</em>
     </h1>
-    <p class="hero-sub reveal" style="--d: 140ms">
-      A slow reading of <span class="nowrap">Psalm 103:10&ndash;12.</span><br />
-      One phrase at a time. No rush.
-    </p>
-    <p class="cue reveal" style="--d: 300ms" aria-hidden="true">
-      <span class="cue-word">scroll slowly</span>
+    <p class="cue reveal" style="--d: 140ms" aria-hidden="true">
+      <span class="cue-word">Scroll slowly.</span>
       <span class="cue-line"></span>
     </p>
   </header>
@@ -54,7 +37,6 @@
   <main id="reading">
     <!-- 10a -->
     <section class="verse" data-stage="1" aria-labelledby="p1">
-      <p class="ref">10</p>
       <h2 class="phrase" id="p1" data-split>
         He does <em>not</em> deal with us according to our sins,
       </h2>
@@ -62,7 +44,6 @@
 
     <!-- 10b -->
     <section class="verse" data-stage="2" aria-labelledby="p2">
-      <p class="ref">10</p>
       <h2 class="phrase" id="p2" data-split>
         nor repay us according to our <em>iniquities.</em>
       </h2>
@@ -70,7 +51,6 @@
 
     <!-- 11a -->
     <section class="verse" data-stage="3" aria-labelledby="p3">
-      <p class="ref">11</p>
       <h2 class="phrase" id="p3" data-split>
         For as high as the heavens are above the earth,
       </h2>
@@ -78,7 +58,6 @@
 
     <!-- 11b -->
     <section class="verse" data-stage="4" aria-labelledby="p4">
-      <p class="ref">11</p>
       <h2 class="phrase lift" id="p4" data-split>
         so great is his <em>steadfast love</em> toward those who fear him;
       </h2>
@@ -86,7 +65,6 @@
 
     <!-- 12a -->
     <section class="verse" data-stage="5" aria-labelledby="p5">
-      <p class="ref">12</p>
       <h2 class="phrase" id="p5" data-split>
         As far as the east is from the west,
       </h2>
@@ -94,7 +72,6 @@
 
     <!-- 12b : the landing -->
     <section class="verse" data-stage="6" aria-labelledby="p6">
-      <p class="ref">12</p>
       <h2 class="phrase lift" id="p6" data-split>
         so far does he remove our transgressions <em>from us.</em>
       </h2>
@@ -102,7 +79,6 @@
 
     <!-- Full passage -->
     <section class="closing" data-stage="7" aria-labelledby="full">
-      <p class="eyebrow">read it whole</p>
       <blockquote class="full reveal" id="full">
         <p>
           He does not deal with us according to our sins, nor repay us
@@ -116,19 +92,9 @@
           as far as the east is from the west, so far does he remove
           our transgressions from us.
         </p>
-        <footer>&mdash; <cite>Psalm 103:10&ndash;12 (ESV)</cite></footer>
       </blockquote>
-      <p class="again reveal">
-        <a href="#top">Read it again, slowly &uarr;</a>
-      </p>
     </section>
   </main>
-
-  <footer class="site-foot">
-    <p class="foot-domain">whenifeelguilty.com</p>
-    <p class="foot-note">A quiet place for a heavy conscience.</p>
-    <p class="foot-small">Scripture: Psalm 103:10&ndash;12 (ESV).</p>
-  </footer>
 
   <script src="script.js" defer></script>
 </body>
