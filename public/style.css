@@ -321,6 +321,19 @@ main > section:first-of-type {
   margin-top: 1.1em;
 }
 
+.full footer {
+  margin-top: 1.6rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.full cite {
+  font-style: normal;
+}
+
 /* ============================================================
    Reveal choreography — gated behind `html.js` so that
    no-JS (and crawlers) always see the full text.
